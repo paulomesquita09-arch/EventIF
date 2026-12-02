@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Categoria - EventIF</title>
+</head>
+
+<body>
+
+    <h1 th:text="${modoEdicao} ? 'Editar Categoria' : 'Cadastrar Categoria'">
+        Cadastrar Categoria
+    </h1>
+
+    <form th:action="${modoEdicao} ?
+        @{/admin/categorias/{id}/editar(id=${categoria.id})} :
+        @{/admin/categorias/salvar}"
+        th:object="${categoria}"
+        method="post">
+
+        <label>Nome da categoria:</label><br>
+
+        <input type="text"
+               th:field="*{nome}"
+               required
+               maxlength="100">
+
+        <br><br>
+
+        <label>Descrição:</label><br>
+
+        <textarea th:field="*{descricao}"
+                  maxlength="255"></textarea>
+
+        <br><br>
+
+        <button type="submit"
+                th:text="${modoEdicao} ? 'Salvar alterações' : 'Cadastrar categoria'">
+            Cadastrar categoria
+        </button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/admin/categorias}">
+        Voltar às categorias
+    </a>
+
+</body>
+</html>

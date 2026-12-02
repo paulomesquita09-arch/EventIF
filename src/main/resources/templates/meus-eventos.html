@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Eventos - EventIF</title>
+</head>
+<body>
+
+    <h1>Meus Eventos</h1>   
+    
+    <p th:if="${mensagem}" th:text="${mensagem}"></p>
+<p th:if="${erro}" th:text="${erro}"></p>
+
+    <p>Gerencie os eventos cadastrados por você.</p>
+
+    <a th:href="@{/eventos/novo}">Cadastrar novo evento</a>
+
+    <hr>
+
+    <div th:if="${#lists.isEmpty(eventos)}">
+        <p>Você ainda não cadastrou nenhum evento.</p>
+    </div>
+
+    <div th:each="evento : ${eventos}">  
+    
+    <a th:href="@{/organizador/eventos/{id}/atividades(id=${evento.id})}">
+    Gerenciar atividades
+</a>  
+
+<br>
+
+<a th:href="@{/organizador/eventos/{id}/editar(id=${evento.id})}">
+    Editar evento
+</a> 
+
+<form th:action="@{/organizador/eventos/{id}/excluir(id=${evento.id})}"
+      method="post"
+      onsubmit="return confirm('Tem certeza de que deseja excluir este evento?');">
+
+    <button type="submit">Excluir evento</button>
+
+</form>
+
+        <h2 th:text="${evento.titulo}"></h2>
+
+        <p>
+            Descrição:
+            <span th:text="${evento.descricao}"></span>
+        </p>
+
+        <p>
+            Local:
+            <span th:text="${evento.local}"></span>
+        </p>
+
+        <p>
+            Status:
+            <strong th:text="${evento.status}"></strong>
+        </p>
+
+        <form th:if="${evento.status.name() == 'RASCUNHO'}"
+              th:action="@{/organizador/eventos/{id}/publicar(id=${evento.id})}"
+              method="post">
+
+            <button type="submit">Publicar evento</button>
+
+        </form> 
+        
+        <form th:if="${evento.status.name() == 'PUBLICADO'}"
+      th:action="@{/organizador/eventos/{id}/encerrar(id=${evento.id})}"
+      method="post">
+
+    <button type="submit">Encerrar evento</button>
+
+</form>
+
+        <hr> 
+        
+        <a th:href="@{/organizador/eventos/{id}/inscricoes(id=${evento.id})}">
+    Ver participantes e presenças
+</a>
+
+    </div>
+
+    <a th:href="@{/eventos}">Voltar para eventos públicos</a>
+
+</body>
+</html>

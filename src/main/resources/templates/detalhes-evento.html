@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes do Evento - EventIF</title>
+</head>
+<body>
+
+    <h1 th:text="${evento.titulo}">Título do evento</h1>
+
+    <p>
+        <strong>Descrição:</strong>
+        <span th:text="${evento.descricao}"></span>
+    </p>
+
+    <p>
+        <strong>Local:</strong>
+        <span th:text="${evento.local}"></span>
+    </p>
+
+    <p>
+        <strong>Início:</strong>
+        <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy HH:mm')}"></span>
+    </p>
+
+    <p>
+        <strong>Término:</strong>
+        <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy HH:mm')}"></span>
+    </p>
+
+    <p>
+        <strong>Categoria:</strong>
+        <span th:text="${evento.categoria.nome}"></span>
+    </p>
+
+    <p>
+        <strong>Organizador:</strong>
+        <span th:text="${evento.organizador.nome}"></span>
+    </p>
+    
+    <hr>
+
+<h2>Programação do evento</h2>
+
+<div th:if="${#lists.isEmpty(atividades)}">
+    <p>Nenhuma atividade cadastrada para este evento.</p>
+</div>
+
+<div th:each="atividade : ${atividades}">
+    <h3 th:text="${atividade.titulo}">Título da atividade</h3>
+
+    <p>
+        <strong>Descrição:</strong>
+        <span th:text="${atividade.descricao}"></span>
+    </p>
+
+    <p>
+        <strong>Tipo:</strong>
+        <span th:text="${atividade.tipo}"></span>
+    </p>
+
+    <p>
+        <strong>Início:</strong>
+        <span th:text="${#temporals.format(atividade.dataInicio, 'dd/MM/yyyy HH:mm')}"></span>
+    </p>
+
+    <p>
+        <strong>Término:</strong>
+        <span th:text="${#temporals.format(atividade.dataFim, 'dd/MM/yyyy HH:mm')}"></span>
+    </p>
+
+    <hr>
+</div>
+
+    <a th:href="@{/eventos}">Voltar para a lista de eventos</a>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade - EventIF</title>
+</head>
+
+<body>
+
+    <h1 th:text="${modoEdicao} ? 'Editar Atividade' : 'Cadastrar Atividade'">
+        Cadastrar Atividade
+    </h1>
+
+    <form th:action="${modoEdicao} ?
+        @{/organizador/eventos/{eventoId}/atividades/{atividadeId}/editar(
+            eventoId=${eventoId}, atividadeId=${atividade.id})} :
+        @{/organizador/eventos/{id}/atividades/salvar(id=${eventoId})}"
+        th:object="${atividade}"
+        method="post">
+
+        <label>Título:</label><br>
+        <input type="text" th:field="*{titulo}" required maxlength="150">
+        <br><br>
+
+        <label>Descrição:</label><br>
+        <textarea th:field="*{descricao}" required maxlength="255"></textarea>
+        <br><br>
+
+        <label>Data e hora de início:</label><br>
+        <input type="datetime-local" th:field="*{dataInicio}" required>
+        <br><br>
+
+        <label>Data e hora de término:</label><br>
+        <input type="datetime-local" th:field="*{dataFim}" required>
+        <br><br>
+
+        <label>Tipo de atividade:</label><br>
+        <select th:field="*{tipo}" required>
+            <option value="">Selecione</option>
+            <option value="PALESTRA">Palestra</option>
+            <option value="MINICURSO">Minicurso</option>
+            <option value="OFICINA">Oficina</option>
+        </select>
+        <br><br>
+
+        <button type="submit"
+            th:text="${modoEdicao} ? 'Salvar alterações' : 'Cadastrar atividade'">
+            Cadastrar atividade
+        </button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/organizador/eventos/{id}/atividades(id=${eventoId})}">
+        Voltar às atividades
+    </a>
+
+</body>
+</html>

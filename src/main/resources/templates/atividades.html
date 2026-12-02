@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Atividades - EventIF</title>
+</head>
+
+<body>
+
+    <h1>Atividades do Evento</h1>
+
+    <p th:if="${mensagem}" th:text="${mensagem}"></p>
+
+    <a th:href="@{/organizador/eventos/{id}/atividades/nova(id=${eventoId})}">
+        Cadastrar nova atividade
+    </a>
+
+    <div th:if="${#lists.isEmpty(atividades)}">
+        <p>Nenhuma atividade cadastrada.</p>
+    </div>
+
+    <div th:each="atividade : ${atividades}">
+
+        <h2 th:text="${atividade.titulo}"></h2>
+
+        <p th:text="${atividade.descricao}"></p>
+
+        <p>
+            Tipo:
+            <span th:text="${atividade.tipo}"></span>
+        </p>
+
+        <p>
+            Início:
+            <span th:text="${atividade.dataInicio}"></span>
+        </p>
+
+        <p>
+            Término:
+            <span th:text="${atividade.dataFim}"></span>
+        </p>
+
+        <a th:href="@{/organizador/eventos/{eventoId}/atividades/{atividadeId}/editar(
+            eventoId=${eventoId}, atividadeId=${atividade.id})}">
+            Editar
+        </a>
+
+        <form th:action="@{/organizador/eventos/{eventoId}/atividades/{atividadeId}/excluir(
+            eventoId=${eventoId}, atividadeId=${atividade.id})}"
+            method="post">
+
+            <button type="submit">Excluir</button>
+
+        </form>
+
+        <hr>
+
+    </div>
+
+    <a th:href="@{/organizador/eventos}">
+        Voltar aos meus eventos
+    </a>
+
+</body>
+</html>

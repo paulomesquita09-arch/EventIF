@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head> 
+<style>
+    table, th, td {
+        border: 1px solid black;
+        padding: 10px;
+    }
+</style>
+    <meta charset="UTF-8">
+    <title>Gerenciar Usuários - EventIF</title>
+</head>
+<body>
+
+    <h1>Gerenciamento de Usuários</h1>
+
+    <p th:if="${mensagem}" th:text="${mensagem}" style="color: green;"></p>
+    <p th:if="${erro}" th:text="${erro}" style="color: red;"></p>
+
+    <table style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Perfis</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <td th:text="${usuario.nome}"></td>
+                <td th:text="${usuario.email}"></td>
+
+                <td>
+                    <span th:each="perfil : ${usuario.perfis}"
+                          th:text="${perfil.nome + ' '}"></span>
+                </td>
+
+                <td>
+                    <form th:action="@{/admin/usuarios/{id}/organizador(id=${usuario.id})}"
+                          method="post">
+                        <button type="submit">
+                            Conceder perfil de organizador
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/}">Voltar ao início</a></p>
+
+</body>
+</html>

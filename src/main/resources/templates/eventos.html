@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Eventos Disponíveis - EventIf</title>
+</head>
+<body>
+
+<h1>Eventos Disponíveis</h1>  
+
+<p th:if="${mensagem}" th:text="${mensagem}"></p>
+
+<p th:if="${erro}" th:text="${erro}"></p>
+
+<p>Lista de eventos publicados</p> 
+
+<form th:action="@{/eventos}" method="get">
+
+    <label for="categoriaId">Filtrar por categoria:</label>
+
+    <select name="categoriaId" id="categoriaId">
+
+        <option value="">Todas as categorias</option>
+
+        <option th:each="categoria : ${categorias}"
+                th:value="${categoria.id}"
+                th:text="${categoria.nome}"
+                th:selected="${categoria.id == categoriaSelecionada}">
+        </option>
+
+    </select>
+
+    <button type="submit">Filtrar</button>
+
+    <a th:href="@{/eventos}">Limpar filtro</a>
+
+</form>  
+
+<div th:if="${#lists.isEmpty(eventos.content)}">
+    <p>Nenhum evento publicado no momento.</p>
+</div>
+
+<div th:each="evento : ${eventos.content}">
+
+    <h2>
+    <a th:href="@{/eventos/{id}(id=${evento.id})}"
+       th:text="${evento.titulo}">
+    </a>
+</h2>
+    <p th:text="${evento.descricao}"></p>
+
+    <p>
+        Local:
+        <span th:text="${evento.local}"></span>
+    </p>
+
+    <hr> 
+    
+    <form th:if="${evento.status.name() == 'PUBLICADO'}"
+      th:action="@{/participante/eventos/{id}/inscrever(id=${evento.id})}"
+      method="post">
+
+    <button type="submit">Inscrever-se</button>
+
+</form>
+
+</div> 
+
+<div th:if="${eventos.totalPages > 0}">
+
+    <a th:href="@{/eventos(pagina=${eventos.number - 1}, categoriaId=${categoriaSelecionada})}">
+        Página anterior
+    </a>
+
+    <span>
+        Página
+        <span th:text="${eventos.number + 1}"></span>
+        de
+        <span th:text="${eventos.totalPages}"></span>
+    </span>
+
+    <a th:href="@{/eventos(pagina=${eventos.number + 1}, categoriaId=${categoriaSelecionada})}">
+        Próxima página
+    </a>
+
+</div>
+
+</body>
+</html>

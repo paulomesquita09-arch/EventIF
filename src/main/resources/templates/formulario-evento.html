@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar novo evento</title>
+</head>
+<body>
+
+    <h1>Cadastrar novo evento</h1> 
+    
+    <p th:if="${erro}" th:text="${erro}" style="color: red;"></p>
+
+    <form th:action="@{/eventos/salvar}" method="post">
+
+        <label for="titulo">Título do evento:</label>
+        <input type="text" id="titulo" name="titulo" required>
+        <br><br>
+
+        <label for="descricao">Descrição do evento:</label>
+        <textarea id="descricao" name="descricao" required></textarea>
+        <br><br>
+
+        <label for="local">Local do evento:</label>
+        <input type="text" id="local" name="local" required>
+        <br><br>
+
+        <label for="dataInicio">Data e hora de início:</label>
+        <input type="datetime-local" id="dataInicio" name="dataInicio" required>
+        <br><br>
+
+        <label for="dataFim">Data e hora de fim:</label>
+        <input type="datetime-local" id="dataFim" name="dataFim" required>
+        <br><br>
+
+        <label for="capacidade">Capacidade de participantes:</label>
+        <input type="number" id="capacidade" name="capacidade" min="1" required>
+        <br><br>
+
+        <label for="categoria">Categoria:</label>
+        <select id="categoria" name="categoria.id" required>
+            <option value="">Selecione uma categoria</option>
+            <option th:each="categoria : ${categorias}"
+                    th:value="${categoria.id}"
+                    th:text="${categoria.nome}">
+            </option>
+        </select>
+        <br><br>
+
+        <button type="submit">Cadastrar evento</button> 
+        
+    </form>
+
+    <br>
+    <a th:href="@{/eventos}">Voltar para eventos</a>
+
+</body>
+</html>

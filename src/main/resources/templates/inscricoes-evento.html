@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscrições do Evento - EventIF</title>
+</head>
+<body>
+
+    <h1>Participantes inscritos</h1> 
+    
+    <p th:if="${mensagem}" th:text="${mensagem}"></p>
+<p th:if="${erro}" th:text="${erro}"></p>
+
+    <div th:if="${#lists.isEmpty(inscricoes)}">
+        <p>Não existem participantes inscritos neste evento.</p>
+    </div>
+
+    <div th:each="inscricao : ${inscricoes}">
+        <h2 th:text="${inscricao.usuario.nome}"></h2>
+
+        <p>
+            E-mail:
+            <span th:text="${inscricao.usuario.email}"></span>
+        </p>
+
+        <p>
+            Presença:
+            <span th:text="${inscricao.presente ? 'Presente' : 'Não compareceu'}"></span>
+        </p> 
+        
+        <form th:if="${!inscricao.presente}"
+      th:action="@{/organizador/inscricoes/{id}/presenca(id=${inscricao.id})}"
+      method="post">
+
+    <button type="submit">Marcar presença</button>
+</form>
+
+        <hr>
+    </div>
+
+    <a th:href="@{/organizador/eventos}">Voltar aos meus eventos</a>
+
+</body>
+</html>

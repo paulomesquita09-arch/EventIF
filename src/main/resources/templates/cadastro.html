@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - EventIF</title>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <div th:replace="~{fragments/comum :: cabecalho}"></div>
+
+    <h1>Criar conta no EventIF</h1>
+
+    <p th:if="${erro}" th:text="${erro}"></p>
+
+    <form th:action="@{/cadastro}"
+          th:object="${usuario}"
+          method="post">
+
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required>
+        <br><br>
+
+        <label>E-mail:</label>
+        <input type="email" th:field="*{email}" required>
+        <br><br>
+
+        <label>Senha:</label>
+        <input type="password" th:field="*{senha}" required>
+
+        <div th:if="${#fields.hasErrors('senha')}"
+             th:errors="*{senha}"
+             style="color: red;">
+        </div>
+
+        <br><br>
+
+        <button type="submit">Cadastrar</button>
+
+    </form>
+
+    <a th:href="@{/login}">Já tenho uma conta</a>
+
+    <!-- Rodapé -->
+    <div th:replace="~{fragments/comum :: rodape}"></div>
+
+</body>
+</html>

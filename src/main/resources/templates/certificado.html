@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificado - EventIF</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .certificado {
+            border: 8px double #333;
+            padding: 50px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 36px;
+        }
+
+        .nome {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="certificado">
+
+        <h1>CERTIFICADO</h1>
+
+        <h2>EventIF - Eventos Acadêmicos</h2>
+
+        <p>Certificamos que</p>
+
+        <p class="nome" th:text="${inscricao.usuario.nome}"></p>
+
+        <p>
+            participou do evento acadêmico
+            <strong th:text="${inscricao.evento.titulo}"></strong>.
+        </p>
+
+        <p>
+            Realizado em:
+            <span th:text="${inscricao.evento.local}"></span>
+        </p>
+
+        <p>
+            Data:
+            <span th:text="${#temporals.format(inscricao.evento.dataInicio, 'dd/MM/yyyy')}"></span>
+        </p>
+
+        <p>Instituto Federal do Ceará - IFCE</p>
+
+    </div>
+
+    <button onclick="window.print()">Imprimir certificado</button>
+
+</body>
+</html>
